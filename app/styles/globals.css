@@ -2153,7 +2153,7 @@ body[data-terminal-open="true"] .tour-cursor,body[data-terminal-open="true"] .to
     grid-column: 1/-1;
     grid-row: 3;
     display: none;
-    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-columns: minmax(0,1fr);
     align-items: center;
     gap: 8px;
     margin-top: 0;
@@ -2165,11 +2165,14 @@ body[data-terminal-open="true"] .tour-cursor,body[data-terminal-open="true"] .to
   }
   .nav-preferences {
     grid-column: 1;
+    justify-content: center;
     min-width: 0;
   }
   .nav-right .sidebar-action {
-    grid-column: 2;
+    grid-column: 1;
+    grid-row: 2;
     width: auto;
+    justify-self: center;
     min-height: 40px;
     flex-direction: row;
     gap: 8px;
