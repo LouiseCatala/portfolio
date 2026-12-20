@@ -318,7 +318,7 @@ export default function TerminalPage({ open, onClose, themeModeRef }) {
         <div aria-live="polite" aria-atomic="true" style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>{revealAnnouncement}</div>
         {isThinking && <div className="terminal-thinking" role="status" aria-live="polite">
           <div className="terminal-thinking-question">{submittedQuestion}</div>
-          <div className="terminal-thinking-row"><span className="terminal-thinking-dots" aria-hidden="true"><i /><i /><i /><i /></span><span>{thinkingStage}</span></div>
+          <div className="terminal-thinking-row"><span className="terminal-thinking-dots" aria-hidden="true"><i /><i /><i /><i /></span><span key={thinkingStage} className="terminal-thinking-stage">{thinkingStage}</span></div>
         </div>}
         {inputVisible && <div className="terminal-input-wrap">
           <span className="terminal-caret" aria-hidden="true" style={{ left: `${caretLeft}px`, top: `${caretTop}px` }}>|</span>

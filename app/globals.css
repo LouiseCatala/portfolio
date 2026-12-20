@@ -475,6 +475,20 @@ body:has(.page-transition > .nav) .page-transition > main {
   font-weight: 700;
   line-height: 1.3;
 }
+.terminal-thinking-stage {
+  display: inline-block;
+  animation: terminal-stage-enter .3s ease-out both;
+}
+@keyframes terminal-stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .terminal-thinking-dots {
   display: flex;
   align-items: center;
@@ -548,6 +562,9 @@ body[data-terminal-open="true"] .tour-cursor,body[data-terminal-open="true"] .to
 }
 @media (prefers-reduced-motion:reduce) {
   .terminal-thinking-dots i {
+    animation: none;
+  }
+  .terminal-thinking-stage {
     animation: none;
   }
 }
