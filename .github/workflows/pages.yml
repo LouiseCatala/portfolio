@@ -28,8 +28,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - name: Remove Vercel-only API routes from static export
-        run: rm -rf app/api
+      - name: Remove Vercel-only routes from static export
+        run: rm -rf app/api middleware.js
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
