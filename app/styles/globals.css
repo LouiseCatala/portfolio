@@ -2153,19 +2153,23 @@ body[data-terminal-open="true"] .tour-cursor,body[data-terminal-open="true"] .to
     grid-column: 1/-1;
     grid-row: 3;
     display: none;
-    flex-direction: row;
+    grid-template-columns: minmax(0,1fr) auto;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
     gap: 8px;
     margin-top: 0;
     padding: 12px 0 4px;
     border-top: 1px solid var(--border);
   }
   .nav.menu-open .nav-right {
-    display: flex;
+    display: grid;
+  }
+  .nav-preferences {
+    grid-column: 1;
+    min-width: 0;
   }
   .nav-right .sidebar-action {
+    grid-column: 2;
+    width: auto;
     min-height: 40px;
     flex-direction: row;
     gap: 8px;
@@ -2173,6 +2177,10 @@ body[data-terminal-open="true"] .tour-cursor,body[data-terminal-open="true"] .to
     text-align: left;
     font-size: 10px;
     letter-spacing: .6px;
+  }
+  .nav-right .hire {
+    justify-content: center;
+    white-space: nowrap;
   }
   .nav-right .sidebar-action .nav-icon-svg {
     width: 17px;
