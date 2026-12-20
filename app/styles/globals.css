@@ -2064,7 +2064,7 @@ body[data-terminal-open="true"] .tour-cursor,body[data-terminal-open="true"] .to
     transition: max-height .28s ease,backdrop-filter .3s,box-shadow .3s;
   }
   .nav.menu-open {
-    max-height: 100dvh;
+    max-height: 100svh;
     overflow-y: auto;
   }
   .nav-row {
@@ -2132,10 +2132,12 @@ body[data-terminal-open="true"] .tour-cursor,body[data-terminal-open="true"] .to
   .nav.menu-open .links {
     display: flex;
   }
-  .links a {
+  .links a,
+  .links .sidebar-action {
     min-height: 42px;
     flex-direction: row;
     justify-content: flex-start;
+    width: 100%;
     gap: 12px;
     padding: 9px 10px;
     text-align: left;
