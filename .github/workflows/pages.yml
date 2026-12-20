@@ -20,7 +20,7 @@ jobs:
     env:
       GITHUB_PAGES: "true"
       NEXT_PUBLIC_API_ORIGIN: https://catala-portfolio.vercel.app
-      NEXT_PUBLIC_SITE_URL: https://louisecatala.github.io
+      NEXT_PUBLIC_SITE_URL: https://catala-portfolio.vercel.app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

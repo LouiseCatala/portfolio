@@ -10,7 +10,7 @@ const inter = Inter({ subsets:["latin"], variable:"--inter" })
 const mono = JetBrains_Mono({ subsets:["latin"], variable:"--mono" })
 const vibes = Great_Vibes({ subsets:["latin"], weight:"400", variable:"--vibes" })
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://louisecatala.github.io"),
+  metadataBase: new URL("https://catala-portfolio.vercel.app"),
   title: "Orland Louise Catala | Computer Engineer",
   description: "I’m Louise Catala, a Computer Engineer turning ideas into working systems—from web development and IoT to embedded devices, automation, CAD, and hardware.",
   verification: { google: "mz2cLT416HXSFDA4EB3qMNaqKzSpktFJgD59e9YW2Ys" },

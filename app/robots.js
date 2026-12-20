@@ -1,4 +1,4 @@
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://louisecatala.github.io"
+const baseUrl = "https://catala-portfolio.vercel.app"
 
 export const dynamic = "force-static"
 

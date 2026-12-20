@@ -7,7 +7,7 @@
 
 **Building practical solutions through software, hardware, and innovation.**
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit_Website-000000?style=for-the-badge&logo=githubpages&logoColor=white)](https://louisecatala.github.io/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit_Website-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://catala-portfolio.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-View_Profile-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/LouiseCatala)
 
 </div>
@@ -130,7 +130,7 @@ A hardware prototype that demonstrates automated parking barrier control using A
 
 Explore additional projects on my portfolio:
 
-[View All Projects](https://louisecatala.github.io/work/)
+[View All Projects](https://catala-portfolio.vercel.app/work/)
 
 ---
 
@@ -147,10 +147,10 @@ Focused on software development, embedded systems, electronics, computer archite
 
 ## Portfolio Deployment
 
-The portfolio is published on **GitHub Pages**. Vercel hosts the API features for contact, privacy reveal, and visitor notifications.
+The portfolio is published on **Vercel**.
 
 **Live Website:**  
-https://louisecatala.github.io/
+https://catala-portfolio.vercel.app/
 
 ---
 
@@ -186,7 +186,7 @@ Open the local development URL displayed in your terminal.
 
 I'm always interested in learning new technologies, collaborating on projects, and exploring opportunities in computer engineering.
 
-**Portfolio:** https://louisecatala.github.io/
+**Portfolio:** https://catala-portfolio.vercel.app/
 
 **GitHub:** https://github.com/LouiseCatala
 
