@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
 import { playTypingSound } from "@/lib/typingSound"
+import { apiEndpoint } from "@/lib/apiEndpoint"
 
 const revealLine = (text, displayTime) => ({ text, displayTime })
 const revealTypingInterval = 75
@@ -294,7 +295,7 @@ export default function TerminalPage({ open, onClose, themeModeRef }) {
     let locationInfo = {}
     const controller = new AbortController()
     const timeout = window.setTimeout(() => controller.abort(), 6000)
-    const locationPromise = fetch("/api/privacy-reveal", { cache: "no-store", headers: { Accept: "application/json" }, signal: controller.signal })
+    const locationPromise = fetch(apiEndpoint("/api/privacy-reveal"), { cache: "no-store", headers: { Accept: "application/json" }, signal: controller.signal })
       .then(response => response.ok ? response.json() : {})
       .catch(() => ({}))
       .finally(() => window.clearTimeout(timeout))

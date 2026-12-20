@@ -1,1 +1,1 @@
-{"name":"portfolio","private":true,"scripts":{"dev":"next dev --port 3001","build":"next build","start":"next start"},"dependencies":{"next":"^15.0.0","react":"^19.0.0","react-dom":"^19.0.0","simple-icons":"^16.36.0"}}
+{"name":"portfolio","private":true,"scripts":{"dev":"next dev --port 3001","build":"next build","start":"next start"},"dependencies":{"next":"^15.0.0","react":"^19.0.0","react-dom":"^19.0.0","simple-icons":"^16.36.0","three":"^0.187.0"}}

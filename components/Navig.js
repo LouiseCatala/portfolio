@@ -11,7 +11,9 @@ function NavIcon({ label }) {
   const value = label.toLowerCase()
   let shape
 
-  if (value.includes("terminal")) {
+  if (value.includes("playground")) {
+    shape = <><path d="M4 17h16M6 17l3-10h6l3 10M9 11h6M12 7V4m-2-1h4" /><circle cx="12" cy="14" r="1" /></>
+  } else if (value.includes("terminal")) {
     shape = <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3m6 0h4" /></>
   } else if (value.includes("work") || value.includes("web")) {
     shape = <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" /></>
@@ -53,12 +55,13 @@ function ContactIcon() {
   return <svg className="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
 }
 
-export default function Navig({ items = nav, brandHref = "#top", contactHref = "/contact", compact = false }) {
+export default function Navig({ items = nav, brandHref = "#top", contactHref = "/contact", compact = false, playgroundNav = false }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [themeMode, setThemeMode] = useState("system")
   const [soundEnabled, setSoundEnabled] = useState(false)
   const [terminalOpen, setTerminalOpen] = useState(false)
+  const [activeHash, setActiveHash] = useState("")
   const themeModeRef = useRef("system")
 
   useEffect(() => {
@@ -82,6 +85,15 @@ export default function Navig({ items = nav, brandHref = "#top", contactHref = "
     window.addEventListener("keydown", closeOnEscape)
     return () => window.removeEventListener("keydown", closeOnEscape)
   }, [menuOpen])
+
+  useEffect(() => {
+    if (!playgroundNav) return
+    const updateHash = () => setActiveHash(window.location.hash || "#logic")
+    updateHash()
+    window.addEventListener("hashchange", updateHash)
+    window.addEventListener("popstate", updateHash)
+    return () => { window.removeEventListener("hashchange", updateHash); window.removeEventListener("popstate", updateHash) }
+  }, [playgroundNav])
 
   const chooseTheme = mode => {
     if (mode === themeMode) return
@@ -115,7 +127,7 @@ export default function Navig({ items = nav, brandHref = "#top", contactHref = "
 
   return (
     <>
-    <header className={`nav ${scrolled ? "scrolled" : ""} ${compact ? "nav-compact" : ""} ${menuOpen ? "menu-open" : ""}`}>
+    <header className={`nav ${scrolled ? "scrolled" : ""} ${compact ? "nav-compact" : ""} ${menuOpen ? "menu-open" : ""} ${playgroundNav ? "nav-playground" : ""}`}>
       <div className="nav-row">
         <a href={brandHref} className="brand" aria-label="Louise Catala home" onClick={() => setMenuOpen(false)}>
           <span className="logo" aria-hidden="true">O</span><span className="brand-name">LOUISE</span>
@@ -124,10 +136,14 @@ export default function Navig({ items = nav, brandHref = "#top", contactHref = "
           <span /><span /><span />
         </button>
         <nav id="primary-navigation" className="links" aria-label="Primary">
-          {items.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}><NavIcon label={label} /><span className="nav-label">{label}</span></a>)}
+          {items.map(([label, href]) => <a key={href} href={href} aria-current={playgroundNav && activeHash === href ? "location" : undefined} onClick={() => setMenuOpen(false)}><NavIcon label={label} /><span className="nav-label">{label}</span></a>)}
+          {!playgroundNav && <>
+            <div className="nav-divider nav-links-divider" aria-hidden="true" />
+            <a href="/lab" className="sidebar-action playground-link" onClick={() => setMenuOpen(false)}><NavIcon label="Playground" /><span className="nav-label">Engineering Lab</span></a>
+            <button type="button" className="sidebar-action terminal" onClick={() => { setMenuOpen(false); prepareTypingSound(); setTerminalOpen(true) }}><NavIcon label="Terminal" /><span className="nav-label">Terminal</span></button>
+          </>}
         </nav>
         <div className="nav-right">
-          <button type="button" className="sidebar-action terminal" onClick={() => { setMenuOpen(false); prepareTypingSound(); setTerminalOpen(true) }}><NavIcon label="Terminal" /><span>Terminal</span></button>
           <div className="nav-preferences">
             <div className="theme-control" role="group" aria-label="Color theme">
               {["system", "light", "dark"].map(mode => <button key={mode} type="button" className={`theme-option ${themeMode === mode ? "is-selected" : ""}`} aria-label={`${mode[0].toUpperCase()}${mode.slice(1)} theme`} aria-pressed={themeMode === mode} title={`${mode[0].toUpperCase()}${mode.slice(1)}`} onClick={() => chooseTheme(mode)}><ThemeIcon mode={mode} /></button>)}
@@ -139,7 +155,7 @@ export default function Navig({ items = nav, brandHref = "#top", contactHref = "
         </div>
       </div>
     </header>
-      <TerminalPage open={terminalOpen} onClose={() => setTerminalOpen(false)} themeModeRef={themeModeRef} />
+      {!playgroundNav && <TerminalPage open={terminalOpen} onClose={() => setTerminalOpen(false)} themeModeRef={themeModeRef} />}
     </>
   )
 }

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation"
 import { useEffect, useRef } from "react"
+import { apiEndpoint } from "@/lib/apiEndpoint"
 
 const sessionKey = "portfolio-visitor-session"
 const visitKey = "portfolio-visitor-activity"
@@ -73,7 +74,7 @@ export default function VisitorTracker() {
         durationSeconds: Math.max(0, Math.floor((Date.now() - current.startedAt) / 1000)),
         resumeClicked: current.resumeClicked,
       })
-      fetch("/api/visitor", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {})
+      fetch(apiEndpoint("/api/visitor"), { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {})
     }
 
     window.addEventListener("hashchange", onHashChange)

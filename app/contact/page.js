@@ -3,7 +3,7 @@ import HireMe from "@/components/HireMe"
 import Curves from "@/components/Curves"
 import Reveal from "@/components/Reveal"
 import { pageMetadata } from "@/data/seo"
-import styles from "./page.module.css"
+import styles from "../styles/contact.module.css"
 
 export const metadata = pageMetadata({ path: "/contact", title: "Contact | Orland Louise Catala", description: "Contact Orland Louise Catala, Computer Engineer in the Philippines." })
 

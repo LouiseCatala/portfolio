@@ -1,16 +1,16 @@
 import { Inter, JetBrains_Mono, Great_Vibes } from "next/font/google"
 import InterfaceSounds from "@/components/InterfaceSounds"
 import VisitorTracker from "@/components/VisitorTracker"
-import "./globals.css"
-import "./about.css"
-import "./education.css"
-import "./experience.css"
-import "./certifications.css"
+import "./styles/globals.css"
+import "./styles/about.css"
+import "./styles/education.css"
+import "./styles/experience.css"
+import "./styles/certifications.css"
 const inter = Inter({ subsets:["latin"], variable:"--inter" })
 const mono = JetBrains_Mono({ subsets:["latin"], variable:"--mono" })
 const vibes = Great_Vibes({ subsets:["latin"], weight:"400", variable:"--vibes" })
 export const metadata = {
-  metadataBase: new URL("https://catala-portfolio.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://louisecatala.github.io"),
   title: "Orland Louise Catala | Computer Engineer",
   description: "I’m Louise Catala, a Computer Engineer turning ideas into working systems—from web development and IoT to embedded devices, automation, CAD, and hardware.",
   verification: { google: "mz2cLT416HXSFDA4EB3qMNaqKzSpktFJgD59e9YW2Ys" },

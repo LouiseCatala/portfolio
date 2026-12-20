@@ -1,11 +1,12 @@
 import { projects } from "@/data/content"
 
-const baseUrl = "https://catala-portfolio.vercel.app"
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://louisecatala.github.io"
 
 export default function sitemap() {
   const pages = [
     ["/", 1],
     ["/work", 0.9],
+    ["/lab", 0.8],
     ["/stack", 0.8],
     ["/certifications", 0.7],
     ["/contact", 0.6]

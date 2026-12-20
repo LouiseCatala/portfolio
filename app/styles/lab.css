@@ -1,0 +1,683 @@
+/* Lab navigation */
+.playground-page {
+    max-width: 1500px;
+    padding-top: 48px;
+}
+
+.nav.nav-playground .links {
+    gap: 4px;
+}
+
+.nav.nav-playground .links a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 12px;
+}
+
+.nav.nav-playground .links a[aria-current=location], .nav.nav-playground .links a:hover {
+    background: var(--surface2);
+    color: var(--text);
+}
+
+.nav.nav-playground .links .nav-icon-svg {
+    display: none;
+}
+
+.nav.nav-playground .nav-label {
+    font: 400 12px/1.35 var(--inter),system-ui,sans-serif;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+/* Page heading */
+.playground-heading {
+    max-width: 920px;
+    margin: 28px 0 28px;
+    scroll-margin-top: 32px;
+}
+
+.playground-heading h1 {
+    margin: 0;
+    font-size: 50px;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+}
+
+.playground-heading .muted {
+    max-width: 620px;
+    margin-top: 20px;
+    font-size: clamp(17px, 1.6vw, 21px);
+    line-height: 1.5;
+}
+
+/* Tool layout */
+.playground-experience {
+    margin-top: 0;
+}
+
+.playground-active-panel {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: clamp(20px,2.4vw,32px);
+}
+
+.playground-tool {
+    scroll-margin-top: 32px;
+}
+
+.playground-tool-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 28px;
+}
+
+.playground-tool-title {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.playground-tool-heading h2 {
+    margin: 0;
+    font-size: clamp(29px,3.3vw,44px);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+}
+
+.playground-tool-heading p {
+    max-width: 330px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.playground-workbench {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 250px;
+    gap: 18px;
+}
+
+.playground-stage, .playground-controls, .playground-truth, .playground-results {
+    background: var(--surface2);
+}
+
+.playground-stage {
+    min-height: 330px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+/* Objectives and 3D stage */
+.lab-objective {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    min-height: 52px;
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.lab-objective-label {
+    color: var(--muted);
+    font: 700 10px var(--mono),monospace;
+    letter-spacing: .1em;
+}
+
+.lab-objective strong {
+    margin-left: auto;
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--muted);
+    font: 700 10px var(--mono),monospace;
+    letter-spacing: .07em;
+    white-space: nowrap;
+}
+
+.lab-objective strong.is-complete {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--surface);
+}
+
+.lab-3d-stage {
+    min-height: 440px;
+    padding: 0;
+    background: var(--surface2);
+}
+
+.lab-scene, .lab-scene-canvas {
+    position: absolute;
+    inset: 0;
+}
+
+.lab-scene-canvas {
+    min-width: 0;
+    min-height: 0;
+}
+
+.lab-scene-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.lab-scene-hud {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    left: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--muted);
+    font: 10px var(--mono),monospace;
+    letter-spacing: .1em;
+    pointer-events: none;
+}
+
+.lab-scene-hud span:first-child::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--text);
+    vertical-align: 1px;
+}
+
+.lab-readout {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    display: grid;
+    gap: 3px;
+    padding: 12px 15px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    pointer-events: none;
+}
+
+.lab-readout span, .lab-readout small {
+    color: var(--muted);
+    font: 10px var(--mono),monospace;
+    letter-spacing: .08em;
+}
+
+.lab-readout strong {
+    font: 700 clamp(23px,3vw,38px) var(--mono),monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Logic gate switches */
+.lab-control-pair {
+    display: flex;
+    gap: 8px;
+}
+
+.lab-switch {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font: 700 13px var(--mono),monospace;
+}
+
+.lab-switch strong {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    background: var(--surface2);
+}
+
+.lab-switch.is-on {
+    background: var(--text);
+    color: var(--surface);
+}
+
+.lab-switch.is-on strong {
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* Signal generator */
+.lab-display-top,.lab-display-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    color: var(--muted);
+    font: 700 10px/1.4 var(--mono),monospace;
+    letter-spacing: .1em;
+}
+
+.lab-signal-display {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 440px;
+    padding: 24px;
+}
+
+.lab-signal-display .lab-scene {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    flex: 1;
+    min-height: 260px;
+}
+
+.lab-signal-display .lab-scene-canvas {
+    position: absolute;
+    inset: 0;
+}
+
+/* Number converter */
+.lab-number-display {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 20px;
+    min-height: 440px;
+    padding: 24px;
+}
+
+.lab-number-board {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
+    flex: 1;
+}
+
+.lab-number-board > button {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    text-align: left;
+    cursor: pointer;
+}
+
+.lab-number-board > button:hover,.lab-number-board > button.is-source {
+    border-color: var(--muted);
+}
+
+.lab-number-board > button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+.lab-number-board span {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--muted);
+    font: 700 10px var(--mono),monospace;
+    letter-spacing: .08em;
+}
+
+.lab-number-board small {
+    font: inherit;
+}
+
+.lab-number-board output {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font: 700 clamp(21px,2.5vw,36px)/1.1 var(--mono),monospace;
+}
+
+.lab-number-error {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Ohm?s law display */
+.lab-ohm-display {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    min-height: 440px;
+    padding: 24px;
+}
+
+.lab-circuit-diagram {
+    width: 100%;
+    max-height: 265px;
+    overflow: visible;
+}
+
+.lab-circuit-wire,.lab-circuit-part {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lab-circuit-part {
+    fill: var(--surface);
+}
+
+.lab-circuit-diagram text {
+    fill: var(--text);
+    font: 700 28px var(--mono),monospace;
+}
+
+.lab-circuit-diagram .lab-circuit-caption {
+    fill: var(--muted);
+    font: 700 17px var(--mono),monospace;
+}
+
+.lab-ohm-result {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.lab-ohm-result span,.lab-ohm-result small {
+    color: var(--muted);
+    font: 700 10px var(--mono),monospace;
+    letter-spacing: .08em;
+}
+
+.lab-ohm-result strong {
+    color: var(--text);
+    font: 700 clamp(25px,3vw,38px) var(--mono),monospace;
+}
+
+.lab-ohm-result small {
+    margin-left: auto;
+}
+
+/* Controls and results */
+.playground-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.playground-controls label {
+    display: block;
+    color: var(--muted);
+    font: 12px var(--mono),monospace;
+    letter-spacing: .04em;
+}
+
+.playground-controls select, .playground-controls input:not([type=range]) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 9px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface2);
+    color: var(--text);
+    font: 15px var(--inter),sans-serif;
+}
+
+.playground-controls select:focus-visible, .playground-controls input:focus-visible, .playground-controls button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+.playground-controls input[type=range] {
+    width: 100%;
+    margin-top: 14px;
+    accent-color: var(--text);
+}
+
+.playground-controls output {
+    float: right;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.playground-secondary {
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+    font: 700 12px var(--mono),monospace;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    transition: background .2s,transform .2s;
+}
+
+.playground-secondary:hover {
+    background: var(--line);
+    transform: translateY(-2px);
+}
+
+.playground-buttons {
+    display: flex;
+    gap: 9px;
+}
+
+.playground-buttons button {
+    flex: 1;
+}
+
+.playground-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.playground-truth {
+    margin-top: 18px;
+    padding: 20px 24px;
+    border-radius: 12px;
+}
+
+.playground-truth table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    text-align: left;
+    font: 13px var(--mono),monospace;
+}
+
+.playground-truth th, .playground-truth td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.playground-truth tr.is-current {
+    background: var(--surface2);
+    font-weight: 700;
+}
+
+.playground-stage canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.playground-results {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.playground-results > div {
+    min-width: 0;
+    padding: 28px;
+    background: var(--surface);
+}
+
+.playground-results output {
+    display: block;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+    font: 700 clamp(20px,2vw,30px) var(--mono),monospace;
+}
+
+.playground-results > p {
+    padding: 28px;
+}
+
+.playground-warning {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.playground-tool > .playground-note {
+    margin-top: 14px;
+}
+
+/* Responsive layout */
+@media (max-width:900px) {
+  .playground-workbench {
+      grid-template-columns: 1fr;
+  }
+
+  .playground-controls {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .playground-controls .playground-note {
+      align-self: end;
+  }
+}
+
+@media (max-width:700px) {
+  .nav.nav-playground .nav-label {
+      font-size: 10px;
+      letter-spacing: .6px;
+  }
+}
+
+@media (max-width:600px) {
+  .nav.nav-playground.menu-open {
+      background: var(--surface);
+  }
+
+  .playground-page {
+      padding-top: 35px;
+  }
+
+  .playground-heading {
+      margin: 42px 0 36px;
+  }
+
+  .playground-active-panel {
+      padding: 16px;
+  }
+
+  .playground-tool-heading {
+      display: block;
+      margin-bottom: 20px;
+  }
+
+  .playground-tool-heading p {
+      margin-top: 9px;
+  }
+
+  .lab-objective {
+      align-items: flex-start;
+  }
+
+  .lab-objective strong {
+      margin-left: 0;
+  }
+
+  .playground-stage {
+      min-height: 300px;
+  }
+
+  .lab-3d-stage {
+      min-height: 310px;
+  }
+
+  .lab-signal-display,.lab-ohm-display {
+      min-height: 300px;
+      padding: 16px;
+  }
+
+  .lab-number-display {
+      min-height: 360px;
+      padding: 16px;
+  }
+
+  .lab-number-board > button {
+      padding: 12px;
+  }
+
+  .lab-number-board output {
+      font-size: 20px;
+  }
+
+  .lab-scene-hud {
+      font-size: 8px;
+  }
+
+  .playground-controls {
+      grid-template-columns: 1fr;
+      padding: 18px;
+  }
+
+  .playground-truth {
+      padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .playground-secondary {
+      transition: none;
+  }
+}

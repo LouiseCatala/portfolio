@@ -9,35 +9,36 @@ import Education from "@/components/Education"
 import Experience from "@/components/Experience"
 import Curves from "@/components/Curves"
 import Reveal from "@/components/Reveal"
+import { origin } from "@/data/seo"
 export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://catala-portfolio.vercel.app/#website",
-        url: "https://catala-portfolio.vercel.app/",
+        "@id": `${origin}/#website`,
+        url: `${origin}/`,
         name: "Louise Catala",
         alternateName: "Orland Louise Catala"
       },
       {
         "@type": "ProfilePage",
-        "@id": "https://catala-portfolio.vercel.app/#profile",
-        url: "https://catala-portfolio.vercel.app/",
+        "@id": `${origin}/#profile`,
+        url: `${origin}/`,
         name: "Orland Louise Catala | Computer Engineer",
-        mainEntity: { "@id": "https://catala-portfolio.vercel.app/#person" }
+        mainEntity: { "@id": `${origin}/#person` }
       },
       {
         "@type": "Person",
-        "@id": "https://catala-portfolio.vercel.app/#person",
+        "@id": `${origin}/#person`,
         name: "Orland Louise Catala",
         givenName: "Orland Louise",
         familyName: "Catala",
         alternateName: "Louise Catala",
         jobTitle: "Computer Engineer",
         description: "Graduating Computer Engineering student and Computer Engineer in the Philippines. Louise Catala (Orland Louise Catala) works on practical projects in web development, embedded systems, IoT, networking, automation, CAD, and hardware engineering.",
-        url: "https://catala-portfolio.vercel.app/",
-        image: "https://catala-portfolio.vercel.app/images/2x2.png",
+        url: `${origin}/`,
+        image: `${origin}/images/2x2.png`,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Angeles City",

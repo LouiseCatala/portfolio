@@ -284,7 +284,8 @@ body:has(.page-transition > .nav) .page-transition > main {
   }
 }
 @media (min-width:1024px) {
-  .sidebar-action.terminal .nav-icon-svg {
+  .sidebar-action.terminal .nav-icon-svg,
+  .sidebar-action.playground-link .nav-icon-svg {
     display: none;
   }
 }

@@ -1,5 +1,13 @@
+import { apiCorsHeaders, isAllowedOrigin } from "@/lib/apiCors"
+
 export const dynamic = "force-dynamic"
 export const revalidate = 0
+
+export function OPTIONS(request) {
+  const origin = request.headers.get("origin")
+  if (!isAllowedOrigin(origin)) return new Response(null, { status: 403 })
+  return new Response(null, { status: 204, headers: apiCorsHeaders(origin, "GET, OPTIONS") })
+}
 
 function readHeader(headers, name, maxLength = 100) {
   const value = headers.get(name)?.trim()
@@ -12,6 +20,8 @@ function decodeCity(value) {
 }
 
 export function GET(request) {
+  const origin = request.headers.get("origin")
+  if (origin && !isAllowedOrigin(origin)) return Response.json({ ok: false, error: "Request not allowed." }, { status: 403 })
   const headers = request.headers
   const ip = readHeader(headers, "x-forwarded-for", 200)?.split(",")[0].trim() || null
   const countryCode = readHeader(headers, "x-vercel-ip-country", 2)?.toUpperCase()
@@ -31,5 +41,5 @@ export function GET(request) {
     latitude: Number.isFinite(latitude) && latitude >= -90 && latitude <= 90 ? latitude.toFixed(2) : null,
     longitude: Number.isFinite(longitude) && longitude >= -180 && longitude <= 180 ? longitude.toFixed(2) : null,
     timezone,
-  }, { headers: { "Cache-Control": "private, no-store, max-age=0, must-revalidate", "CDN-Cache-Control": "no-store", "Vercel-CDN-Cache-Control": "no-store" } })
+  }, { headers: { ...apiCorsHeaders(origin, "GET, OPTIONS"), "Cache-Control": "private, no-store, max-age=0, must-revalidate", "CDN-Cache-Control": "no-store", "Vercel-CDN-Cache-Control": "no-store" } })
 }

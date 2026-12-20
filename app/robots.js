@@ -1,4 +1,4 @@
-const baseUrl = "https://catala-portfolio.vercel.app"
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://louisecatala.github.io"
 
 export default function robots() {
   return {

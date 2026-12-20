@@ -1,3 +1,5 @@
+import { apiCorsHeaders, isAllowedOrigin } from "@/lib/apiCors"
+
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
@@ -151,24 +153,31 @@ async function updateEmailStatus(mailKey, lockToken, status) {
   await redisCommand(["EVAL", script, "1", mailKey, lockToken, status, String(sessionLifetimeSeconds)])
 }
 
+export function OPTIONS(request) {
+  const origin = request.headers.get("origin")
+  if (!isAllowedOrigin(origin)) return new Response(null, { status: 403 })
+  return new Response(null, { status: 204, headers: apiCorsHeaders(origin, "POST, OPTIONS") })
+}
+
 export async function POST(request) {
   const origin = request.headers.get("origin")
   let requestOrigin
   try {
-    requestOrigin = new URL(request.url).origin
-    if (!origin || new URL(origin).origin !== requestOrigin) return Response.json({ ok: false, error: "Request not allowed." }, { status: 403 })
+    if (!isAllowedOrigin(origin)) return Response.json({ ok: false, error: "Request not allowed." }, { status: 403 })
+    requestOrigin = new URL(origin).origin
   } catch {
     return Response.json({ ok: false, error: "Invalid request." }, { status: 400 })
   }
+  const headers = apiCorsHeaders(origin, "POST, OPTIONS")
 
   if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
-    return Response.json({ ok: false, error: "Invalid request." }, { status: 415 })
+    return Response.json({ ok: false, error: "Invalid request." }, { status: 415, headers })
   }
   const contentLength = Number(request.headers.get("content-length") || 0)
-  if (contentLength > 4096) return Response.json({ ok: false, error: "Invalid request." }, { status: 413 })
+  if (contentLength > 4096) return Response.json({ ok: false, error: "Invalid request." }, { status: 413, headers })
 
   let body
-  try { body = await request.json() } catch { return Response.json({ ok: false, error: "Invalid request." }, { status: 400 }) }
+  try { body = await request.json() } catch { return Response.json({ ok: false, error: "Invalid request." }, { status: 400, headers }) }
   const sessionId = typeof body?.sessionId === "string" ? body.sessionId : ""
   const page = typeof body?.page === "string" ? body.page : ""
   const rawSource = typeof body?.source === "string" ? body.source : ""
@@ -176,22 +185,22 @@ export async function POST(request) {
   const durationSeconds = body?.durationSeconds
   const resumeClicked = body?.resumeClicked
   if (!sessionPattern.test(sessionId) || page.length > 300 || !page.startsWith("/") || page.startsWith("//") || page.includes("\\") || /[\r\n]/.test(page) || rawSource.length > 1000 || !Array.isArray(pages) || pages.length > 20 || pages.some(value => typeof value !== "string" || value.length > 80 || /[\r\n]/.test(value)) || !Number.isInteger(durationSeconds) || durationSeconds < 0 || durationSeconds > 604800 || typeof resumeClicked !== "boolean") {
-    return Response.json({ ok: false, error: "Invalid request." }, { status: 400 })
+    return Response.json({ ok: false, error: "Invalid request." }, { status: 400, headers })
   }
 
   const now = new Date()
-  if (!takeRateLimit(getRateLimitKey(request), now.getTime())) return Response.json({ ok: false, error: "Please try again later." }, { status: 429 })
+  if (!takeRateLimit(getRateLimitKey(request), now.getTime())) return Response.json({ ok: false, error: "Please try again later." }, { status: 429, headers })
 
   const apiKey = process.env.RESEND_API_KEY
   const recipient = process.env.NOTIFICATION_EMAIL
   if (!apiKey || !recipient || recipient.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) {
-    return Response.json({ ok: false, error: "Visitor notifications are unavailable." }, { status: 503 })
+    return Response.json({ ok: false, error: "Visitor notifications are unavailable." }, { status: 503, headers })
   }
 
   let registered
   try {
     const parsedPage = new URL(page, requestOrigin)
-    if (parsedPage.origin !== requestOrigin) return Response.json({ ok: false, error: "Invalid request." }, { status: 400 })
+    if (parsedPage.origin !== requestOrigin) return Response.json({ ok: false, error: "Invalid request." }, { status: 400, headers })
     const userAgent = (request.headers.get("user-agent") || "").slice(0, 500)
     registered = await registerVisitor(sessionId, {
       page: parsedPage.pathname,
@@ -203,10 +212,10 @@ export async function POST(request) {
       resumeClicked,
     }, now)
   } catch {
-    return Response.json({ ok: false, error: "Visitor notification is temporarily unavailable." }, { status: 503 })
+    return Response.json({ ok: false, error: "Visitor notification is temporarily unavailable." }, { status: 503, headers })
   }
 
-  if (!registered.shouldSend) return Response.json({ ok: true, duplicate: true })
+  if (!registered.shouldSend) return Response.json({ ok: true, duplicate: true }, { headers })
   const { visitData, mailKey, lockToken } = registered
   const data = {
     visitorTotal: visitData.total,
@@ -234,12 +243,12 @@ export async function POST(request) {
     })
     if (!response.ok) {
       try { await updateEmailStatus(mailKey, lockToken, "retry") } catch {}
-      return Response.json({ ok: false, error: "Notification could not be sent." }, { status: 502 })
+      return Response.json({ ok: false, error: "Notification could not be sent." }, { status: 502, headers })
     }
     try { await updateEmailStatus(mailKey, lockToken, "sent") } catch {}
-    return Response.json({ ok: true, visitorTotal: visitData.total })
+    return Response.json({ ok: true, visitorTotal: visitData.total }, { headers })
   } catch {
     try { await updateEmailStatus(mailKey, lockToken, "retry") } catch {}
-    return Response.json({ ok: false, error: "Notification could not be sent." }, { status: 502 })
+    return Response.json({ ok: false, error: "Notification could not be sent." }, { status: 502, headers })
   }
 }

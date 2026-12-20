@@ -1,5 +1,6 @@
 "use client"
 import { useState } from "react"
+import { apiEndpoint } from "@/lib/apiEndpoint"
 export default function MessagePanel({ onClose }) {
   const [min, setMin] = useState(false)
   const [state, setState] = useState("idle")
@@ -9,7 +10,7 @@ export default function MessagePanel({ onClose }) {
     const f = Object.fromEntries(new FormData(e.currentTarget))
     setState("loading"); setErr("")
     try {
-      const r = await fetch("/api/contact", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(f) })
+      const r = await fetch(apiEndpoint("/api/contact"), { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(f) })
       const j = await r.json().catch(()=>({}))
       if (r.ok && j.ok) setState("success"); else { setErr(j.error || "Something went wrong."); setState("error") }
     } catch { setErr("Network error. Please try again."); setState("error") }

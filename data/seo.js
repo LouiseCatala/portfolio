@@ -1,4 +1,4 @@
-const origin = "https://catala-portfolio.vercel.app"
+const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://louisecatala.github.io"
 
 export function pageMetadata({ path, title, description, image = "/images/2x2.png", imageAlt = "Orland Louise Catala" }) {
   return {
