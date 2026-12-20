@@ -2165,7 +2165,7 @@ body[data-terminal-open="true"] .tour-cursor,body[data-terminal-open="true"] .to
   }
   .nav-preferences {
     grid-column: 1;
-    justify-content: center;
+    justify-content: flex-start;
     min-width: 0;
   }
   .nav-right .sidebar-action {
