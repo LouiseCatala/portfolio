@@ -15,6 +15,7 @@ function createSessionId() {
 }
 
 function pageName(pathname, hash = "") {
+  if (pathname === "/lab") return "Engineering Lab"
   if (pathname === "/contact") return "Contact"
   if (pathname === "/work" || pathname.startsWith("/work/")) return "Projects"
   if (hash === "#about") return "About"
@@ -33,6 +34,7 @@ export default function VisitorTracker() {
 
   useEffect(() => {
     let activity
+    let internalNavigationStarted = false
     try {
       activity = JSON.parse(sessionStorage.getItem(visitKey) || "null")
       if (!activity) {
@@ -53,8 +55,25 @@ export default function VisitorTracker() {
       if (current.pages.at(-1) !== name) { current.pages.push(name); current.pages = current.pages.slice(-20); save(current) }
     }
     const onHashChange = () => recordPage(pathnameRef.current || "/", window.location.hash)
+    const onNavigate = event => {
+      if (event.navigationType === "reload" || event.destination?.sameOrigin) {
+        internalNavigationStarted = true
+        window.setTimeout(() => { internalNavigationStarted = false }, 1500)
+      }
+    }
     const onClick = event => {
-      if (event.target instanceof Element && event.target.closest('a[href*="/resume/"]')) {
+      if (!(event.target instanceof Element)) return
+      const link = event.target.closest("a[href]")
+      if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && link.target !== "_blank") {
+        try {
+          const destination = new URL(link.href, window.location.href)
+          if (destination.origin === window.location.origin && destination.pathname !== window.location.pathname) {
+            internalNavigationStarted = true
+            window.setTimeout(() => { internalNavigationStarted = false }, 1500)
+          }
+        } catch {}
+      }
+      if (link?.matches('a[href*="/resume/"]')) {
         const current = readActivity()
         if (!current || current.sent) return
         current.resumeClicked = true
@@ -62,6 +81,7 @@ export default function VisitorTracker() {
       }
     }
     const onPageHide = () => {
+      if (internalNavigationStarted) return
       const current = readActivity()
       if (!current || current.sent) return
       current.sent = true
@@ -80,10 +100,12 @@ export default function VisitorTracker() {
     window.addEventListener("hashchange", onHashChange)
     window.addEventListener("pagehide", onPageHide)
     document.addEventListener("click", onClick, true)
+    window.navigation?.addEventListener("navigate", onNavigate)
     return () => {
       window.removeEventListener("hashchange", onHashChange)
       window.removeEventListener("pagehide", onPageHide)
       document.removeEventListener("click", onClick, true)
+      window.navigation?.removeEventListener("navigate", onNavigate)
     }
   }, [])
 
