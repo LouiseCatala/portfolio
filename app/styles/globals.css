@@ -348,6 +348,64 @@ body:has(.page-transition > .nav) .page-transition > main {
   justify-content: flex-start;
   gap: 6px;
 }
+@media (min-width:1101px) {
+  :root {
+    --nav-width: 14.4vw;
+  }
+  .nav {
+    padding: max(24px,1.25vw) max(16px,.83vw);
+  }
+  .nav-row {
+    gap: max(30px,1.56vw);
+  }
+  .brand {
+    gap: max(14px,.73vw);
+  }
+  .logo {
+    width: max(42px,2.2vw);
+    height: max(42px,2.2vw);
+    border-radius: max(10px,.52vw);
+    font-size: max(28px,1.46vw);
+  }
+  .brand-name {
+    font-size: max(14px,.73vw);
+    letter-spacing: max(5px,.26vw);
+  }
+  .links {
+    gap: max(7px,.36vw);
+  }
+  .links a,
+  .sidebar-action {
+    gap: max(12px,.625vw);
+    padding: max(11px,.57vw) max(12px,.625vw);
+    font-size: max(12px,.625vw);
+    letter-spacing: max(1.4px,.073vw);
+  }
+  .nav-icon-svg,
+  .sidebar-action .nav-icon-svg {
+    width: max(20px,1.04vw);
+    height: max(20px,1.04vw);
+  }
+  .nav-right {
+    gap: max(10px,.52vw);
+  }
+  .theme-control {
+    gap: max(2px,.1vw);
+    padding: max(4px,.21vw);
+  }
+  .theme-option {
+    width: max(32px,1.67vw);
+    height: max(32px,1.67vw);
+  }
+  .theme-option svg {
+    width: max(18px,.94vw);
+    height: max(18px,.94vw);
+  }
+  .sound-toggle svg {
+    padding: max(7px,.36vw);
+    transform: translateX(max(15px,.78vw));
+  }
+}
 .theme-option {
   width: 32px;
   height: 32px;
@@ -679,6 +737,44 @@ body[data-terminal-open="true"] .tour-cursor,body[data-terminal-open="true"] .to
   font: 10px var(--mono),monospace;
   letter-spacing: 1.2px;
   text-transform: uppercase;
+}
+@media (min-width:1101px) {
+  .hero-layout {
+    width: min(max(1200px,62.8vw),calc(100% - max(80px,4.2vw)));
+    grid-template-columns: minmax(0,.82fr) minmax(0,1fr);
+  }
+  .hero-copy {
+    max-width: max(620px,32.5vw);
+  }
+  .hero-copy h1 {
+    font-size: max(82px,4.3vw);
+  }
+  .hero-description {
+    margin-top: max(20px,1.04vw);
+    font-size: max(21px,1.1vw);
+  }
+  .hero-copy .btn {
+    gap: max(12px,.625vw);
+    margin-top: max(20px,1.04vw);
+    padding: max(14px,.73vw) max(26px,1.35vw);
+    font-size: max(13px,.68vw);
+    letter-spacing: max(1.5px,.078vw);
+  }
+  .hero-copy .btn span {
+    font-size: max(19px,.99vw);
+  }
+  .hero-portrait {
+    width: min(100%,max(520px,27.1vw),51svh);
+    transform: translate(max(150px,7.8vw),max(5px,.26vw));
+  }
+  .hero-portrait-frame {
+    border-radius: max(18px,.94vw);
+  }
+  .hero-portrait figcaption {
+    margin-top: max(12px,.625vw);
+    font-size: max(10px,.52vw);
+    letter-spacing: max(1.2px,.063vw);
+  }
 }
 .head-row {
   display: flex;

@@ -20,6 +20,7 @@ const projectOutcomes = {
   "appliances-3d-dwg": ["Everyday furniture and appliances need to be represented as 3D models.", "A collection of AutoCAD models covering a bed, desk of books, lamp, storage desk, and table."],
   careware: ["Non-technical users need PC health findings explained clearly, and cleanup actions need user review and consent.", "A Windows app combining PC diagnostics, guarded temporary-file cleanup, inspection notes, local history, and customer-ready reports."],
   "the-sis-proxmox-monitoring": ["A Proxmox lab needs a local view of node resources, system health, alerts, and activity history.", "A monitoring console that records CPU, RAM, disk, and availability data and presents trends, alerts, notifications, and downloadable reports."],
+  "intern-diary": ["Interns often forget their daily tasks, accumulated hours, and internship experiences. Sharing documentation photos also requires repeatedly contacting classmates.", "A full stack platform that helps interns document their OJT progress, track hours, export formatted monthly reports, and download shared photos directly. An interactive 3D Diary Book adds a personal touch."],
 }
 
 

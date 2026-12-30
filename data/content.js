@@ -396,6 +396,21 @@ export const projects = [
     "href": "https://github.com/LouiseCatala/PROXMOX---monitoring",
     "liveUrl": "https://github.com/LouiseCatala/PROXMOX---monitoring",
     "category": "web-iot"
+  },
+  {
+    "title": "Intern Diary – OJT Progress and Photo Sharing Platform",
+    "slug": "intern-diary",
+    "role": "I designed and developed a responsive internship platform with daily journals, an interactive calendar, hour tracking, leaderboards, profile management, a shared Media Library, and an admin dashboard.",
+    "name": "Intern Diary",
+    "subtitle": "OJT Progress & Photo Sharing Platform",
+    "summary": "A shared space for interns to document daily work, track hours, and share internship photos.",
+    "kind": "Personal Project",
+    "desc": "A full stack platform that helps interns document their OJT progress, track hours, export formatted monthly reports, and download shared photos directly. An interactive 3D Diary Book adds a personal touch.",
+    "stack": ["JavaScript", "HTML", "CSS", "Vite", "Supabase", "PostgreSQL", "Supabase Auth", "Supabase Storage", "Vercel", "GitHub", "ExcelJS"],
+    "img": "/images/projects/intern-diary.png",
+    "href": "https://interndia.vercel.app",
+    "liveUrl": "https://interndia.vercel.app",
+    "category": "web-iot"
   }
 ]
 export const tech = ["AutoCAD", "Python", "HTML/CSS", "JavaScript", "TypeScript", "PHP", "React", "Node.js", "MySQL", "Firebase", "API's", "ESP32", "Arduino", "Circuit Design", "KiCad", "Proteus", "Soldering"]
