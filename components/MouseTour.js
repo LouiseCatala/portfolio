@@ -21,7 +21,7 @@ const steps = [
     y: 580,
     travelTime: 400,
     overshootTime: 1000,
-    stopTime: 2000,
+    stopTime: 3000,
     text: "See my projects here.",
   },
   {
