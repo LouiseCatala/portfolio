@@ -10,23 +10,54 @@ const steps = [
     y: 570,
     travelTime: 655,
     overshootTime: 1000,
-    stopTime: 2500,
+    stopTime: 2700,
     text: "Hey, I’m Louise your website tour guide. Welcome to my Website!",
+  },
+  {
+    selector: '.hero-copy a[href="#work"]',
+    followScroll: true,
+    followTarget: true,
+    x: 935,
+    y: 580,
+    travelTime: 400,
+    overshootTime: 1000,
+    stopTime: 2000,
+    text: "See my projects here.",
   },
   {
     selector: '.links a[href="#work"]',
     x: 79,
     y: 117,
+    travelTime: 1200,
+    overshootTime: 1000,
+    stopTime: 2300,
+    text: "And here.",
+  },
+  {
+    selector: '[data-tour-project="kawing"]',
+    followTarget: true,
     travelTime: 1065,
     overshootTime: 1000,
-    stopTime: 2100,
-    text: "See what I’ve built here.",
+    stopTime: 3000,
+    text: "This is my college thesis.",
   },
+  {
+    selector: '#work .head-row a[href="/work"]',
+    followScroll: true,
+    targetXFraction: 0.22,
+    targetYFraction: 0.88,
+    bubbleOffsetY: 50,
+    travelTime: 750,
+    overshootTime: 1000,
+    stopTime: 3000,
+    text: "Look for all of my projects here",
+  },
+
   {
     selector: '.links a[href="#what-i-can-do"]',
     x: 86,
     y: 164,
-    travelTime: 400,
+    travelTime: 1000,
     overshootTime: 1000,
     stopTime: 2100,
     text: "Explore my technical skills.",
@@ -154,7 +185,12 @@ export default function MouseTour() {
     let shown = { ...from }
     setAnnouncement("")
 
+    let focusStarted = false, scrollWait = 0
+    const releaseFocus = () => window.dispatchEvent(new CustomEvent("tour-kawing", { detail: false }))
     const advance = () => {
+      if (focusStarted && steps[index]?.selector === '[data-tour-project="kawing"]') releaseFocus()
+      focusStarted = false
+      scrollWait = 0
       index += 1
       elapsed = 0
       typed = -1
@@ -174,7 +210,22 @@ export default function MouseTour() {
       if (index >= steps.length) { setRunning(false); return }
       const current = steps[index]
       const isExit = Boolean(current.exit)
+      const followsScroll = Boolean(current.followScroll || current.followTarget)
       const target = current.selector ? document.querySelector(current.selector) : null
+      if (current.followTarget && !focusStarted && target) {
+        focusStarted = true
+        if (current.selector === '[data-tour-project="kawing"]') {
+          window.dispatchEvent(new CustomEvent("tour-kawing", { detail: true }))
+          document.querySelector("#work .album")?.scrollIntoView({ behavior: "smooth", block: "center" })
+        } else if (window.scrollY > 0) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" })
+        }
+      }
+      if (current.followTarget && scrollWait < 1000) {
+        scrollWait += dt
+        frame = requestAnimationFrame(animate)
+        return
+      }
       const rect = target?.getBoundingClientRect()
       const isHeroTarget = current.selector === ".hero-copy h1"
       if (current.selector && (!rect || !rect.width)) {
@@ -182,7 +233,13 @@ export default function MouseTour() {
         frame = requestAnimationFrame(animate)
         return
       }
-      if (current.selector && !isHeroTarget && (rect.bottom < 0 || rect.top > window.innerHeight)) {
+      if (cursor.current) cursor.current.style.visibility = ""
+      if (followsScroll && rect && (rect.bottom < 0 || rect.top > window.innerHeight)) {
+        if (cursor.current) cursor.current.style.visibility = "hidden"
+        frame = requestAnimationFrame(animate)
+        return
+      }
+      if (current.selector && !current.followTarget && !isHeroTarget && (rect.bottom < 0 || rect.top > window.innerHeight)) {
         advance()
         frame = requestAnimationFrame(animate)
         return
@@ -192,8 +249,8 @@ export default function MouseTour() {
         ? { x: window.innerWidth + 80, y: from.y }
         : rect
         ? {
-            x: current.x ?? rect.left + (current.center ? rect.width / 2 : 0),
-            y: current.y ?? rect.top + (current.center ? rect.height / 2 : 0),
+            x: followsScroll ? rect.left + rect.width * (current.targetXFraction ?? .72) : current.x ?? rect.left + (current.center ? rect.width / 2 : 0),
+            y: followsScroll ? rect.top + rect.height * (current.targetYFraction ?? .65) : current.y ?? rect.top + (current.center ? rect.height / 2 : 0),
           }
         : { x: window.innerWidth * .52, y: window.innerHeight * .4 }
       const travelDuration = current.travelTime
@@ -208,7 +265,6 @@ export default function MouseTour() {
       const deltaX = goal.x - from.x
       const deltaY = goal.y - from.y
       const distance = Math.hypot(deltaX, deltaY)
-      const curve = Math.sin(progress * Math.PI) * Math.min(60, distance * 0.12)
       const bounceProgress = Math.min(1, Math.max(0, (elapsed - travelDuration) / (current.overshootTime ?? 420)))
       const bounce = isExit ? 0 : Math.sin(bounceProgress * Math.PI) * 4
       const loopProgress = isExit ? 0 : (Math.max(0, elapsed - travelDuration) / 3000) % 1
@@ -218,10 +274,11 @@ export default function MouseTour() {
       const loopX = loopSide < 1 ? loopSide * loopWidth : loopSide < 2 ? loopWidth : loopSide < 3 ? (3 - loopSide) * loopWidth : 0
       const loopY = loopSide < 1 ? 0 : loopSide < 2 ? (loopSide - 1) * loopHeight : loopSide < 3 ? loopHeight : (4 - loopSide) * loopHeight
       shown = {
-        x: from.x + deltaX * travelProgress - (distance ? deltaY / distance : 0) * curve + (distance ? deltaX / distance : 0) * bounce + loopX,
-        y: from.y + deltaY * travelProgress + (distance ? deltaX / distance : 0) * curve + (distance ? deltaY / distance : 0) * bounce + loopY,
+        x: from.x + deltaX * travelProgress + (distance ? deltaX / distance : 0) * bounce + loopX,
+        y: from.y + deltaY * travelProgress + (distance ? deltaY / distance : 0) * bounce + loopY,
       }
       if (cursor.current) {
+        cursor.current.style.setProperty("--tour-bubble-offset-y", `${current.bubbleOffsetY ?? 0}px`)
         cursor.current.style.transform = `translate3d(${shown.x}px, ${shown.y}px, 0)`
         cursor.current.classList.toggle("tour-moving", progress < 1 && !current.keepBubbleOpen)
         const width = bubble.current?.offsetWidth || 190
@@ -256,6 +313,7 @@ export default function MouseTour() {
     }
     frame = requestAnimationFrame(animate)
     return () => {
+      releaseFocus()
       cancelAnimationFrame(frame)
       window.removeEventListener("keydown", onKey)
       pointedTarget?.classList.remove("tour-pointed")
